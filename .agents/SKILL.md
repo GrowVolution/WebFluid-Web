@@ -11,12 +11,12 @@ it points to opens with an index of the same shape — read those first 30 lines
 the task needs.
 
 - `27-39` **Do not build what it already does**
-- `40-63` **Rules**
-- `64-80` **Recipes**
-  - `66-72` Release a documentation version
-  - `73-80` Add a host page to an app
-- `81-90` **Verify**
-- `91-107` **Contract map**
+- `40-65` **Rules**
+- `66-82` **Recipes**
+  - `68-74` Release a documentation version
+  - `75-82` Add a host page to an app
+- `83-92` **Verify**
+- `93-109` **Contract map**
 <!-- /index -->
 
 One project, three apps: `home`, `docs` and `ocean`, selected with `wf run <app>`. `fluid/` holds
@@ -60,6 +60,8 @@ and are developed side by side.
 7. **Styling** goes into `fluid/static/css/tailwind_raw.css`; the compiled `tailwind.css` is
    generated. Fonts are served locally from `fluid/static/fonts/`.
 8. **No code comments, no docstrings.**
+
+9. **Model registration.** For new host tables, import all models in `fluid/models/__init__.py` and apply the same bind setup under `if not EXECUTION` and in `prepare_fluid()`. Shared Additives do this in their own model package and `before_enable`.
 
 ## Recipes
 
