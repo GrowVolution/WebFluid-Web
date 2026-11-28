@@ -1,7 +1,7 @@
 name: webfluid_ocean
 description: Combined ocean ecosystem application for advanced security features, wired against https://ocean.webfluid.dev.
 publish_to: none
-version: 1.0.0+1
+version: 1.0.0-beta.1
 
 environment:
   sdk: ^3.13.4

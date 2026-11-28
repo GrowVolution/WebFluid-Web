@@ -16,6 +16,10 @@ WebFluid-Web provides.
 
 ---
 
+Ocean uses the shared Users support-account notice in its maintainer, billing and merchant areas.
+The maintainer notice links to platform administration when the dashboard is available. Billing and
+merchant notices explain which separate account to use.
+
 ## Why it exists
 
 WebFluid exists so that applications are assembled from maintained building blocks instead of
@@ -114,12 +118,14 @@ wf-site/
 │   ├── static/         # shared CSS (Tailwind) and JS
 │   └── i18n/           # base translations
 ├── additives/          # additive packages, enabled by the ocean app
+├── .agents/            # SKILL.md and CONTRACT.md: the host's guide and contract for coding agents
+├── CHANGELOG.md        # what changed in the shared base and the three apps
 └── docker-compose.yml  # an example stack for the three services
 ```
 
 The `additives/` directory holds the installable feature modules the Ocean app
 depends on. Each additive is its own repository with a human-facing `README.md` and
-`CHANGELOG.md`, and an agent-facing `CONTRACT.md` and `.agents/SKILL.md`. Several also
+`CHANGELOG.md`, and an agent-facing `.agents/SKILL.md` and `.agents/CONTRACT.md`. Several also
 carry a Flutter SDK in `flutter_sdk/`; `additives/example` is the app that runs all of
 those SDKs together.
 
@@ -132,8 +138,9 @@ This is a standard WebFluid project, so the usual workflow applies:
 - Run a site locally with `wf run <app>` (add `-d` for debug, `-i` for the
   interactive control menu). The project targets WebFluid `1.0.0rc1`: the app
   factory lives in `fluid/__init__.py`, so `wf migrate` builds the real application.
-- After editing an Additive's `CONTRACT.md` or `.agents/` files, run
-  `wf agents index` inside `additives/` to refresh their line-range indexes.
+- After editing any `.agents/` file — the host's or an Additive's — run `wf agents index`
+  in the project root to refresh their line-range indexes.
+- Routes are English — paths and route names — whatever language a page is written in.
 - The framework's central communication interface is `EventBus`. Python consumers
   use the shared `events` instance from `webfluid.core.ext`; browser consumers use
   `new window.wf.ext.events.EventBus()`. Rebuild frontend assets after updating the
@@ -161,3 +168,7 @@ website foundation used by Ocean, the Landing Page, and the Documentation.
 The additives enabled by the Ocean app are distributed separately and under their
 own licenses. See the [Ocean Licensing page](https://ocean.webfluid.dev/licensing)
 for the authoritative, per-component overview.
+
+## Integration tests
+
+Ocean purchases, contract notices, checkout and merchant statements are exercised in isolated projects. Run `python -m pytest -q tests` from the repository root. To select a suite, use `python -m pytest -q tests/integration -k ocean`. Each child process loads the matching Additive’s test configuration and fixtures. Install its declared dependencies alongside it. Package-local tests still run from `additives/<id>/tests/`.

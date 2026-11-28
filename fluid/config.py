@@ -17,6 +17,7 @@ class Config(MyConfig):
         "type": "none"
     }
 
+    USERS_ADMIN_EMAIL = getattr(MyConfig, "USERS_ADMIN_EMAIL", "admin@growvolution.org")
     USERS_MOBILE_SIGNATURES = getattr(MyConfig, "USERS_MOBILE_SIGNATURES", ("dev.webfluid.ocean",))
 
     VERSIONS = {
