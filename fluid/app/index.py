@@ -1,6 +1,6 @@
 from webfluid.core.context import FluidContext
 from datetime import datetime, UTC
-import httpx
+import httpx2
 
 from fluid.app.http import cached, cacheable, seo_context
 
@@ -58,11 +58,11 @@ async def handle_sitemaps():
     ocean_url = ctx.fluid.config.get("OCEAN_URL", "https://ocean.webfluid.dev")
     ocean_timestamp = datetime.now(UTC).date().isoformat()
     try:
-        async with httpx.AsyncClient(timeout=5.0) as client:
+        async with httpx2.AsyncClient(timeout=5.0) as client:
             res = await client.get(f"{ocean_url}/hub/sitemap/timestamp")
         res.raise_for_status()
         ocean_timestamp = res.json().get("timestamp") or ocean_timestamp
-    except (httpx.HTTPError, ValueError):
+    except (httpx2.HTTPError, ValueError):
         pass
 
     home_timestamp = _home_lastmod(ctx)

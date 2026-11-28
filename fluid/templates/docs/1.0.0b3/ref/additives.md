@@ -118,7 +118,7 @@ A `"base"` with a `frontend.type` other than `"none"` raises `ManifestError`.
 "requires": {
   "wf": ">=1.0.0b3",
   "additives": { "core": ">=1.0.0" },
-  "packages": ["httpx"]
+  "packages": ["httpx2"]
 }
 ```
 
