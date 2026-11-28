@@ -196,7 +196,7 @@ app.add_source('<script src="/static/js/analytics.js" type="module"></script>', 
 |-------------------------|-----------------------------------------------|-------------------------------------------|
 | `/static`               | `fluid/static` (only if the directory exists) | `static`                                  |
 | `/fluid/static`         | the framework's own static                    | `fluid_static` (Jinja global `wf_static`) |
-| `/<additive_id>/static` | that Additive's `static/`                     | `<id>_static`                             |
+| `/<prefix>/static`      | that Additive's `static/`                     | `<id>_static`                             |
 | `/<prefix>/frontend`    | a Vite `dist`                                 | `<name>_frontend`                         |
 
 {% raw %}

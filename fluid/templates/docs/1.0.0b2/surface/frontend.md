@@ -159,9 +159,9 @@ Each Additive declares its own `frontend` block in its manifest and gets:
 
 |           | Path                                                |
 |-----------|-----------------------------------------------------|
-| Build     | `/<additive-id>/frontend`                           |
+| Build     | `/<prefix>/frontend`                                |
 | Dev       | proxied through `/vite-dev`                         |
-| Static    | `/<additive-id>/static`                             |
+| Static    | `/<prefix>/static`                                  |
 | Workspace | `additives/<id>/frontend`, matched by the root glob |
 
 They all share one dev server and one `npm run build --workspaces`. The per-Additive

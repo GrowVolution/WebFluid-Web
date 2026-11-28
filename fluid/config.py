@@ -17,6 +17,8 @@ class Config(MyConfig):
         "type": "none"
     }
 
+    USERS_MOBILE_SIGNATURES = getattr(MyConfig, "USERS_MOBILE_SIGNATURES", ("dev.webfluid.ocean",))
+
     VERSIONS = {
         "1.0.0a1": {
             "stage": "alpha",
@@ -90,8 +92,6 @@ class Config(MyConfig):
         "ocean.package.b2c": "txcd_10202000",
         "ocean.package.b2b": "txcd_10202003"
     }
-    STRIPE_CONNECT_FEE_VAT = 0.19
-    STRIPE_CONNECT_FEE_VAT_ENABLED = True
 
     BABEL_DEFAULT_LOCALE = "en"
     BABEL_SUPPORTED_LOCALES = [BABEL_DEFAULT_LOCALE, "de"]

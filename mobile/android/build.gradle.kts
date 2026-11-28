@@ -5,6 +5,15 @@ allprojects {
     }
 }
 
+// Stripe's optional Issuing API is compile-only. These apps only accept payments.
+project(":stripe_android").configurations.matching { it.name == "compileOnly" }.configureEach {
+    dependencies.withType<ExternalModuleDependency>().configureEach {
+        if (group == "com.stripe" && name == "stripe-android-issuing-push-provisioning") {
+            exclude(group = "com.google.android.gms", module = "play-services-tapandpay")
+        }
+    }
+}
+
 val newBuildDir: Directory =
     rootProject.layout.buildDirectory
         .dir("../../build")

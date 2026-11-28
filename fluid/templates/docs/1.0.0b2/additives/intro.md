@@ -75,8 +75,10 @@ Hard requirements enforced by the constructor:
 | `description`, `authors` | no       | Metadata                                                                                                               |
 | `requires`               | no       | `wf` (framework specifier), `additives` (map or list), `packages` (pip requirements)                                   |
 
-The **`id`** is the public identity: it is the URL prefix (`_` → `-`), the template namespace, the
-static mount, the config-file switch and the prefix `unique_name()` applies to contracts.
+The **`id`** is the identity: the template namespace, the route names of the static and frontend
+mounts, the config-file switch and the prefix `unique_name()` applies to contracts. The URL prefix
+is `additive.prefix`: it defaults to `"/" + id.replace("_", "-")`, and an Additive may assign
+another one at module level, before it is enabled.
 
 ## The additive object
 
@@ -116,11 +118,11 @@ Additive(import_name, base=None, required_extensions=None)
 
 ## The three routers
 
-| Attribute      | Prefix | Default response | Mounted at  |
-|----------------|--------|------------------|-------------|
-| `additive.app` | —      | `HTMLResponse`   | `/<id>`     |
-| `additive.api` | `/api` | JSON             | `/<id>/api` |
-| `additive.ws`  | `/ws`  | —                | `/<id>/ws`  |
+| Attribute      | Prefix | Default response | Mounted at      |
+|----------------|--------|------------------|-----------------|
+| `additive.app` | —      | `HTMLResponse`   | `/<prefix>`     |
+| `additive.api` | `/api` | JSON             | `/<prefix>/api` |
+| `additive.ws`  | `/ws`  | —                | `/<prefix>/ws`  |
 
 (For a **base** Additive all three are created without prefixes, because the child supplies them.)
 

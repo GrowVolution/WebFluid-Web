@@ -39,12 +39,12 @@ Future<bool> setup() async {
     mobileSecret: AppConfig.mobileSecret,
     allowInsecure: AppConfig.allowInsecure,
     contact: AppConfig.contact,
+    legal: AppConfig.legal,
     signature: AppConfig.signature,
     ssoRedirect: AppConfig.ssoRedirect,
     push: UsersPushConfig.fromEnvironment(),
     ratchet: const VodozemacEngine(),
     background: setup,
-    permissions: const [UsersPermission.notifications, UsersPermission.camera, UsersPermission.photos],
   );
   if (!ready) return false;
 

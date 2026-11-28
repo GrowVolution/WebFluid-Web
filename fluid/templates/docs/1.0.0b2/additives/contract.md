@@ -213,12 +213,12 @@ picks all of them up:
 
 | | Path |
 |---|---|
-| Build output | `/<id>/frontend` |
+| Build output | `/<prefix>/frontend` |
 | Development | proxied through `/vite-dev`, one shared dev server, HMR across all of them |
-| Static | `/<id>/static` |
+| Static | `/<prefix>/static` |
 
 The per-Additive `vite.config.js` differs from the main app's only in its `base`
-(`'/portal/frontend/'` instead of `'/frontend/'`).
+(the Additive's prefix followed by `/frontend/`, such as `'/portal/frontend/'`).
 
 {{ warning("HMR rides on a websocket proxied in front of the shared dev server. That connection can
     drop on its own — a Vite restart is the usual trigger — and the affected frontend then silently

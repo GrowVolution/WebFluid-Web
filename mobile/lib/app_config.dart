@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter/material.dart';
 import 'package:users_sdk/users_sdk.dart';
 
@@ -14,7 +15,7 @@ abstract final class AppConfig {
     'USERS_SSO_REDIRECT',
     defaultValue: 'dev.webfluid.ocean:/sso',
   );
-  static const bool allowInsecure = bool.fromEnvironment('USERS_INSECURE');
+  static const bool allowInsecure = !kReleaseMode && bool.fromEnvironment('USERS_INSECURE');
   static const String _contact = String.fromEnvironment('USERS_CONTACT', defaultValue: '');
   static const String _language = String.fromEnvironment('USERS_LANG');
   static const String _theme = String.fromEnvironment('USERS_THEME');
@@ -22,6 +23,14 @@ abstract final class AppConfig {
   static const String appScheme = 'dev.webfluid.ocean';
   static const String _merchantIdentifier = String.fromEnvironment('STRIPE_MERCHANT_IDENTIFIER');
   static const bool stripeTestEnvironment = bool.fromEnvironment('STRIPE_TEST_ENVIRONMENT');
+
+  static const UsersLegal legal = UsersLegal(
+    operator: UsersOperator(
+      name: 'GrowVolution e.V.',
+      privacy: 'https://growvolution.org/privacy',
+      terms: 'https://ocean.webfluid.dev/terms',
+    ),
+  );
 
   static String? get contact => _contact.isEmpty ? null : _contact;
 
