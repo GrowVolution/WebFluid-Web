@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: docs-version-release
+expected_outcome: |
+  From the host SKILL (rule 3, recipe Release a documentation version) and CONTRACT docs >
+  Configuration. Copy fluid/templates/docs/<latest>/ to fluid/templates/docs/1.0.0rc2/ and edit the
+  copy: overview, changed chapters as .html and .md twins, _nav.html, _nav.md, _llms.md; new pages go
+  into DOCS_ORDER. Add "1.0.0rc2" to VERSIONS with stage and date written as %B %d, %Y and set
+  LATEST_VERSION to it; the sitemap follows the file tree. The released 1.0.0rc1 directory is never
+  changed. Verify with wf run docs -d and /latest/, /v/1.0.0rc1/, /llms.txt and /sitemap.

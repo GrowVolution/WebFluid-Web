@@ -5,7 +5,7 @@
     <application
         android:label="WF Ocean"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ocean_launcher">
         <activity
             android:name=".MainActivity"
             android:exported="true"

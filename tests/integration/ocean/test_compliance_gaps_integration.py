@@ -161,7 +161,7 @@ async def test_list_hints_state_what_compliance_quoted(fluid, world, monkeypatch
     from purchase_world import answer
     from unittest.mock import AsyncMock
     monkeypatch.setattr(public, "_payment_state", AsyncMock(return_value={"can_pay": True, "stripe_app_url": None}))
-    async with requesting(fluid):
+    async with requesting(fluid, "DE"):
         s = await seed()
         seller = {"uid": s.seller, "account_type": "individual"}
         for behavior in ("exclusive", "inclusive"):

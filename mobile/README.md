@@ -35,7 +35,7 @@ flutter run --dart-define=USERS_HOST=http://localhost:8000 --dart-define=USERS_I
 |------------------------------|------------------------------|--------------------------------------------------------------------------------------------------------------------------------------|
 | `USERS_HOST`                 | `https://ocean.webfluid.dev` | Server origin; also the Android app-link host                                                                                        |
 | `USERS_MOBILE_SECRET`        | —                            | The server's `MOBILE_SECRET` (required)                                                                                              |
-| `USERS_INSECURE`             | `false`                      | Allow HTTP and self-signed certificates during development; release builds always require HTTPS |
+| `USERS_INSECURE`             | `false`                      | Allow HTTP and self-signed certificates during development; release builds always require HTTPS                                      |
 | `USERS_SIGNATURE`            | `dev.webfluid.ocean`         | App signature, listed in `USERS_MOBILE_SIGNATURES`                                                                                   |
 | `USERS_SSO_REDIRECT`         | `dev.webfluid.ocean:/sso`    | SSO redirect (empty hides SSO)                                                                                                       |
 | `USERS_CONTACT`              | —                            | Contact on the failure screen (empty hides it)                                                                                       |
@@ -60,11 +60,11 @@ flutter run --dart-define=USERS_HOST=http://localhost:8000 --dart-define=USERS_I
 
 ## How it is configured
 
-| Platform | Setting                                                                                                                                                                                                                                                                              |
-|----------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Android  | `applicationId` `dev.webfluid.ocean`, `FlutterFragmentActivity` for Stripe, Material Components themes, core-library desugaring and the notification action receiver |
-| Android  | App-link intent filter for `https://<USERS_HOST>/users/app/` (`autoVerify`), `users-sdk` scheme, SSO callback activity, Flutter deep linking off                                                                                                                                     |
-| iOS      | Bundle id `dev.webfluid.ocean`, Associated Domains `applinks:$(APP_LINK_HOST)` (set in `Flutter/*.xcconfig`), URL types `users-sdk` and `dev.webfluid.ocean`, Flutter deep linking off                                                                                               |
+| Platform | Setting                                                                                                                                                                                |
+|----------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Android  | `applicationId` `dev.webfluid.ocean`, `FlutterFragmentActivity` for Stripe, Material Components themes, core-library desugaring and the notification action receiver                   |
+| Android  | App-link intent filter for `https://<USERS_HOST>/users/app/` (`autoVerify`), `users-sdk` scheme, SSO callback activity, Flutter deep linking off                                       |
+| iOS      | Bundle id `dev.webfluid.ocean`, Associated Domains `applinks:$(APP_LINK_HOST)` (set in `Flutter/*.xcconfig`), URL types `users-sdk` and `dev.webfluid.ocean`, Flutter deep linking off |
 
 The [Users SDK platform guide](../additives/users/flutter_sdk/.agents/references/platform-setup.md) describes the native configuration.
 

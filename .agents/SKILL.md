@@ -1,6 +1,6 @@
 ---
 name: app-webfluid-web
-description: Work on WebFluid-Web, the WebFluid project behind webfluid.dev, docs.webfluid.dev and ocean.webfluid.dev, and the workbench where the shared Additives are developed together. Load it before changing the landing page, the versioned documentation, Ocean's public shell pages (discovery, licensing, terms template), the shared layout, styling or fonts, the app configurations, the sitemaps and robots files, or before deciding whether a change belongs to the host or to an Additive under additives/.
+description: Work on WebFluid-Web, the WebFluid project behind webfluid.dev, docs.webfluid.dev and ocean.webfluid.dev, and the workbench where the shared Additives are developed together. Load it before changing the landing page, the versioned documentation, Ocean's public shell pages (discovery, licensing, terms template), the shared layout, styling or fonts, the app configurations, the sitemaps and robots files, or before deciding whether a change belongs to the host or to an Additive under additives/. Its task router sends Additive work to that Additive's own SKILL and host work to the few contract sections it needs.
 ---
 
 # WebFluid-Web — agent guide
@@ -10,19 +10,37 @@ This file is short enough to read whole; the ranges are for coming back to one s
 it points to opens with an index of the same shape — read those first 30 lines, then only the ranges
 the task needs.
 
-- `27-39` **Do not build what it already does**
-- `40-65` **Rules**
-- `66-82` **Recipes**
-  - `68-74` Release a documentation version
-  - `75-82` Add a host page to an app
-- `83-92` **Verify**
-- `93-109` **Contract map**
+- `28-44` **Task router**
+- `45-57` **Do not build what it already does**
+- `58-82` **Rules**
+- `83-99` **Recipes**
+  - `85-91` Release a documentation version
+  - `92-99` Add a host page to an app
+- `100-108` **Verify**
+- `109-125` **Contract map**
 <!-- /index -->
 
 One project, three apps: `home`, `docs` and `ocean`, selected with `wf run <app>`. `fluid/` holds
 the shared base and the few host pages of each app; Ocean's marketplace and everything behind it
 come from Additives. `additives/` is also where the shared Additives live as their own repositories
 and are developed side by side.
+
+## Task router
+
+| Task                                                     | Rules   | Read                                                                                                                                               |
+|----------------------------------------------------------|---------|----------------------------------------------------------------------------------------------------------------------------------------------------|
+| Add or change a host page of `home`, `docs` or `ocean`   | 1, 2, 4 | *Add a host page to an app*; CONTRACT the app's section and *Public origin*                                                                        |
+| Release a documentation version                          | 3       | *Release a documentation version*; CONTRACT *docs* → *Pages*, *Configuration*                                                                      |
+| SEO, canonical links, caching, sitemaps, robots          | 1       | CONTRACT *Caching helpers (`fluid/app/http.py`)* and the app's route table                                                                         |
+| A setting or an app config                               | 6       | CONTRACT *Keys it sets for its Additives*; WebFluid skill *Where a value goes*                                                                     |
+| Styling, fonts, the shared layout                        | 7       | CONTRACT *At a glance* (shared templates, fonts)                                                                                                   |
+| Anything accounts, packages, payments, terms, peering do | 4, 5    | *Do not build what it already does*, then `additives/<id>/.agents/SKILL.md` — not their source                                                     |
+| Fix or extend a shared Additive                          | 5       | That Additive's SKILL and CONTRACT; consumers mirror the same files afterwards                                                                     |
+| A host table                                             | 9       | WebFluid skill rule 21                                                                                                                             |
+| Framework behaviour (hooks, batteries, `wf` CLI)         | —       | WebFluid's own `.agents/SKILL.md` (`python -c "import webfluid, pathlib; print(pathlib.Path(webfluid.__file__).parent / '.agents' / 'SKILL.md')"`) |
+| Test or verify                                           | —       | *Verify*                                                                                                                                           |
+
+CONTRACT is [CONTRACT.md](CONTRACT.md); the *Contract map* below gives its ranges.
 
 ## Do not build what it already does
 
@@ -60,7 +78,6 @@ and are developed side by side.
 7. **Styling** goes into `fluid/static/css/tailwind_raw.css`; the compiled `tailwind.css` is
    generated. Fonts are served locally from `fluid/static/fonts/`.
 8. **No code comments, no docstrings.**
-
 9. **Model registration.** For new host tables, import all models in `fluid/models/__init__.py` and apply the same bind setup under `if not EXECUTION` and in `prepare_fluid()`. Shared Additives do this in their own model package and `before_enable`.
 
 ## Recipes
@@ -83,7 +100,6 @@ and are developed side by side.
 ## Verify
 
 - Run `python -m pytest -q tests/integration` from the host root for the cross-Additive scenarios. Each suite starts its own disposable project.
-
 - `wf run <app> -d` and read the newest `logs/<app>/<timestamp>.log`; on `ocean` every Additive must
   report *Additive successfully registered*.
 - `docs` needs neither database nor Redis; `ocean` needs both and the Alembic history in `migrate/`.

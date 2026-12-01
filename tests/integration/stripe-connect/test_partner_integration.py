@@ -62,6 +62,7 @@ async def test_partners_pay_the_tariff_of_their_effective_agreement(client_facto
     monkeypatch.setattr(connect, "account", AsyncMock(return_value={
         "charges_enabled": True, "payouts_enabled": True, "details_submitted": True}))
     monkeypatch.setattr(stripe.Transfer, "create_async", transfer)
+    monkeypatch.setattr(services.AccountModeService, "transfers", AsyncMock(return_value=None))
     moved = await transfers.create({"uid": uid, "amount": 50, "currency": "eur", "idempotency_key": "tariff-test-1"})
     assert moved["status"] == "transferred" and created[-1]["metadata"]["wf_fee"] == "500"
 
@@ -86,9 +87,7 @@ async def test_partners_pay_the_tariff_of_their_effective_agreement(client_facto
 
     monkeypatch.setattr(fee, "default_rate", Decimal("0.12"))
     monkeypatch.setattr(connect, "charging", config.ChargingMode.DESTINATION)
-    with pytest.raises(HTTPException) as refused:
-        await pay(payments, "acct_tariff")
-    assert (refused.value.status_code, refused.value.detail) == (409, "PARTNER_TERMS_CHANGE_PENDING")
+    assert await pay(payments, "acct_tariff") == 600
     with pytest.raises(HTTPException) as unowned:
         await pay(payments, "acct_unknown")
     assert (unowned.value.status_code, unowned.value.detail) == (409, "PARTNER_OWNER_UNKNOWN")

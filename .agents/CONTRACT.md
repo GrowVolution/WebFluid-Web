@@ -124,7 +124,7 @@ page only, so the terms page gets its canonical and language links.
 | `STRIPE_TAX_CODES`                 | `ocean.package.b2c` → `txcd_10202000`, `ocean.package.b2b` → `txcd_10202003` | `stripe`        |
 | `OCEAN_INDEX_LASTMOD`              | Date of the discovery page in Ocean's sitemap                                | `ocean`         |
 | `OCEAN_SITEMAP_EXTRA`              | `/terms`, `/licensing` with their dates                                      | `ocean`         |
-| `USERS_ADMIN_EMAIL`                | Ocean supplies its operator address unless overridden in `_my_config.py` | `users` |
+| `USERS_ADMIN_EMAIL`                | Ocean supplies its operator address unless overridden in `_my_config.py`     | `users`         |
 | `USERS_MOBILE_SIGNATURES`          | `("dev.webfluid.ocean",)` unless `_my_config.py` sets one                    | `users`, `auth` |
 | `PROXY_FIX`, `PROXY_TRUSTED_HOSTS` | `True`; trusted hosts from `_my_config.py`, else loopback                    | framework       |
 

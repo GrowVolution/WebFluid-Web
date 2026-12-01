@@ -84,6 +84,9 @@ async def test_new_sales_stop_while_the_relationship_blocks_new_orders(client_fa
         return SimpleNamespace(to_dict=lambda: {"id": "tr_gate", "amount": payload["amount"]})
 
     monkeypatch.setattr(stripe.Transfer, "create_async", transfer)
+    destination = _module("config").ChargingMode.DESTINATION
+    await services.AccountModeService.enrolled(uid, "individual", "acct_gate", connect.configuration(destination),
+                                               {"merchant": destination})
     moved = await transfers.create({"uid": uid, "amount": 50, "currency": "eur", "idempotency_key": "sell-gate-1"})
     assert moved["status"] == "transferred" and moved["account_id"] == "acct_gate"
 

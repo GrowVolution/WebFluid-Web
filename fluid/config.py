@@ -5,8 +5,7 @@ except ImportError:
     class MyConfig: pass
 
 
-@register_config(10)
-class Config(MyConfig):
+class DefaultConfig:
     APP_CONFIG = {
         "title": "WebFluid",
         "version": "1.0.0",
@@ -99,3 +98,7 @@ class Config(MyConfig):
 
     PROXY_FIX = True
     PROXY_TRUSTED_HOSTS = getattr(MyConfig, "PROXY_TRUSTED_HOSTS", "127.0.0.1,::1")
+
+
+@register_config(10)
+class Config(MyConfig, DefaultConfig): pass

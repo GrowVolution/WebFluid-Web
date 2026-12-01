@@ -6,6 +6,8 @@ newest first. Changes to Ocean's marketplace and the other Additives are in each
 
 ## Unreleased
 
+- Agent docs: SKILL reorganised around task routes; eval cases in `.agents/evals/` for `claude plugin eval`.
+
 - Cross-Additive integration scenarios live under `tests/integration/`. The host runs each suite in an isolated process using its package fixture.
 
 - Ocean supplies its own default support email. Initial setup in browser and Flutter reads the username, role and optional email from the Users configuration. The shared support notice covers the maintainer, billing and merchant areas.

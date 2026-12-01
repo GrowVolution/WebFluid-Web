@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: ocean-shell-or-additive
+expected_outcome: |
+  From the host SKILL (rule 4 and 5, Do not build what it already does). Ocean's shell renders in
+  the host: the discovery template only lays out what the Additives provide. The query, its logic and
+  the translations belong to the ocean Additive (additives/ocean), read through
+  additives/ocean/.agents/SKILL.md and its CONTRACT rather than its source. The Additive looks only
+  down: its code and Markdown never name this site, webfluid.dev or Ocean-the-host; a consumer need
+  becomes a generic extension of its contract. Fix it here first; consumers such as vecta mirror the
+  same files.

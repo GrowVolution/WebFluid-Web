@@ -72,7 +72,7 @@ async def test_a_double_submitted_order_creates_one_payment(fluid, world, mails)
 
 async def test_list_prices_are_compliance_estimates(fluid, world):
     from additives.ocean.services import PriceService
-    async with requesting(fluid):
+    async with requesting(fluid, "DE"):
         s = await seed()
         seller = {"uid": s.seller, "account_type": "individual"}
         items = [{"price": 100.0, "list_price": 120.0, "seller": seller}, {"price": 0, "seller": seller}]
